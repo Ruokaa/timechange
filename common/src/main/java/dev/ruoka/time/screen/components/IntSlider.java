@@ -3,7 +3,6 @@ package dev.ruoka.time.screen.components;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.function.IntConsumer;
 
@@ -17,7 +16,7 @@ public class IntSlider extends AbstractSliderButton {
     private int current;
 
     public IntSlider(Component name, int min, int max, int increment, int initial, IntConsumer onChange) {
-        super(0, 0, 150, 20, CommonComponents.EMPTY, Mth.clamp((initial - min) / (double) (max - min), 0.0, 1.0));
+        super(0, 0, 150, 20, CommonComponents.EMPTY, Math.clamp((initial - min) / (double) (max - min), 0.0, 1.0));
         this.name = name;
         this.min = min;
         this.max = max;
